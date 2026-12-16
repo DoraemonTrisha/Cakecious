@@ -56,7 +56,7 @@ export default function SignIn() {
     value = e.target.value;
 
     if (name === "email") {
-      if (value.length === 0) {
+      if (value.trim().length === 0) {
         setUser({ ...user, email: "" });
         setError({ ...error, email: "Email is required" });
       } else {
@@ -65,7 +65,7 @@ export default function SignIn() {
       }
     }
     if (name === "password") {
-      if (value.length === 0) {
+      if (value.trim().length === 0) {
         setUser({ ...user, password: "" });
         setError({ ...error, password: "Password is Required" });
       } else {

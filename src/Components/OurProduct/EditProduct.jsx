@@ -1,11 +1,12 @@
 import React, { useState, useEffect } from "react";
 import { useSelector, useDispatch } from "react-redux";
-import { useParams } from "react-router-dom";
+import { useParams, useNavigate } from "react-router-dom";
 import { editProductList, editProductData } from "../../Redux/ProductSlice";
 
 export default function EditProduct() {
   const { Editlist } = useSelector((state) => state.proContent);
   const { id } = useParams();
+  const navigate = useNavigate();
   const dispatch = useDispatch();
 
   useEffect(() => {
@@ -35,7 +36,7 @@ export default function EditProduct() {
     value = e.target.value;
 
     if (name === "title") {
-      if (value.length === 0) {
+      if (value.trim().length === 0) {
         setError({ ...error, title: "Title is Required" });
         setUser({ ...user, title: "" });
       } else {
@@ -45,7 +46,7 @@ export default function EditProduct() {
     }
 
     if (name === "description") {
-      if (value.length === 0) {
+      if (value.trim().length === 0) {
         setError({ ...error, description: "Description is Required" });
         setUser({ ...user, description: "" });
       } else {
@@ -62,7 +63,11 @@ export default function EditProduct() {
     formData.append("description", user.description);
     formData.append("image", img);
     formData.append("id", id);
-    dispatch(editProductData(formData));
+    // dispatch(editProductData(formData));
+    dispatch(editProductData(formData)).then(() => {
+      navigate("/product/detail");
+    })
+
   };
   useEffect(() => {
     if (Editlist !== null) {

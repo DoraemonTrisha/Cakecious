@@ -17,6 +17,7 @@ export const baseURL = adminURL;
 
 let axiosInstance = axios.create({
     baseURL,
+   
 });
 
 export const productDetailsPath = (media) => {

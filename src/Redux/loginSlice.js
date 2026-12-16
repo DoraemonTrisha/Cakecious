@@ -22,6 +22,7 @@ export const signIn = createAsyncThunk("/user/signin", async (formData) => {
   let res = response?.data;
   return res;
 });
+
 // export const signIn = createAsyncThunk("/user/signin", async (formData) => {
 //   try {
 //     let response = await axiosInstance.post("/user/signin", formData);

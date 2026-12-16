@@ -40,7 +40,7 @@ export default function SignUp() {
     name = e.target.name;
     value = e.target.value;
     if (name === "first_name") {
-      if (value.length === 0) {
+      if (value.trim().length === 0) {
         setUser({ ...user, first_name: "" });
         setError({ ...error, first_name: "Please enter your firstname" });
       } else {
@@ -49,7 +49,7 @@ export default function SignUp() {
       }
     }
     if (name === "last_name") {
-      if (value.length === 0) {
+      if (value.trim().length === 0) {
         setUser({ ...user, last_name: "" });
         setError({ ...error, last_name: "Please enter your lastname" });
       } else {
@@ -59,7 +59,7 @@ export default function SignUp() {
     }
 
     if (name === "email") {
-      if (value.length === 0) {
+      if (value.trim().length === 0) {
         setUser({ ...user, email: "" });
         setError({ ...error, email: "Please enter your email" });
       } else {
@@ -69,7 +69,7 @@ export default function SignUp() {
     }
 
     if (name === "password") {
-      if (value.length === 0) {
+      if (value.trim().length === 0) {
         setUser({ ...user, password: "" });
         setError({ ...error, password: "Please enter password" });
       } else {
@@ -107,7 +107,7 @@ export default function SignUp() {
 
   }, [redirectRegistration]);
   return (
-    <React.Fragment>
+    <>
       <ParticlesBg/>
       
        <div className="registration-block position-relative">
@@ -208,6 +208,6 @@ export default function SignUp() {
         </div>
       </div> 
       
-    </React.Fragment>
+    </>
   );
 }

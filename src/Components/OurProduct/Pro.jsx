@@ -33,7 +33,7 @@ export default function Pro() {
     value = e.target.value;
 
     if (name === "title") {
-      if (value.length === 0) {
+      if (value.trim().length === 0) {
         setError({ ...error, title: "Title is Required" });
         setUser({ ...user, title: "" });
       } else {
@@ -43,7 +43,7 @@ export default function Pro() {
     }
 
     if (name === "description") {
-      if (value.length === 0) {
+      if (value.trim().length === 0) {
         setError({ ...error, description: "Description is Required" });
         setUser({ ...user, description: "" });
       } else {
@@ -60,7 +60,6 @@ export default function Pro() {
     formData.append("title", user.title);
     formData.append("description", user.description);
     formData.append("image", img);
-
     dispatch(product(formData)).then(() => {
       navigate("/product/detail")
     });
